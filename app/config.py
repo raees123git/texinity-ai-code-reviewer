@@ -4,9 +4,6 @@ from pathlib import Path
 # Base directory = ai-reviewer-mvp/ (the project root)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
-GITHUB_TOKEN = "your_actual_github_token_here"
-
 # Local Ollama Settings
 OLLAMA_API_URL = "http://localhost:11434/api/chat"
 OLLAMA_MODEL = "qwen2.5:7b-instruct"

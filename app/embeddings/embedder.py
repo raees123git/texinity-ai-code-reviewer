@@ -4,7 +4,10 @@ from typing import List
 
 # 1. Load the model. This will download it on the first run.
 # Using trust_remote_code=True is necessary for this model.
-model = SentenceTransformer("jinaai/jina-embeddings-v2-base-code", trust_remote_code=True)
+model = SentenceTransformer("jinaai/jina-embeddings-v2-base-code",
+                             trust_remote_code=True,
+                             device="cpu"
+                             )
 
 def generate_embeddings(texts: List[str]) -> List[List[float]]:
     """

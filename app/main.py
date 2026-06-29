@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+import uvicorn
 from app.routes import root, embeddings, github
 
 
@@ -9,5 +10,4 @@ app.include_router(embeddings.router, prefix="/embeddings")
 app.include_router(github.router, prefix="/github")
 
 if __name__ == "__main__":
-    import uvicorn
     uvicorn.run("app.main:app", host="127.0.0.1", port=8000, reload=True)
