@@ -1,21 +1,20 @@
 import ast
-import json
 from pathlib import Path
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from typing import Optional
-
-from app.config import EXCLUDED_DIRS, MAX_CLASS_LINES, DEFAULT_TARGET_DIR, CHUNKED_OUTPUT_DIR, CHUNKED_OUTPUT_FILE
+from app.chunking.chunk_storage import save_chunks
+from app.config import EXCLUDED_DIRS, MAX_CLASS_LINES, DEFAULT_TARGET_DIR
 
 
 @dataclass
 class CodeChunk:
     file_path: str
-    chunk_type: str          # "function", "class", "method", "module_level"
-    name: str                # function/class name, or "module" for top-level
+    chunk_type: str       
+    name: str             
     code: str
     start_line: int
     end_line: int
-    parent_class: Optional[str] = None   # set if this is a method
+    parent_class: Optional[str] = None   
     docstring: Optional[str] = None
 
 
@@ -182,43 +181,6 @@ def chunk_directory(dir_path: str, max_class_lines: int = MAX_CLASS_LINES) -> li
     return all_chunks
 
 
-def save_chunks(chunks: list[CodeChunk], output_dir: str = None, filename: str = None) -> str:
-    output_dir = output_dir or str(CHUNKED_OUTPUT_DIR)
-    filename = filename or CHUNKED_OUTPUT_FILE
-
-    out_path = Path(output_dir)
-    out_path.mkdir(parents=True, exist_ok=True)
-
-    file_path = out_path / filename
-    data = [asdict(c) for c in chunks]
-
-    with open(file_path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-
-    return str(file_path)
-
-
-
-def load_chunks() -> list[CodeChunk] | None:
-    """
-    Load chunks from a JSON file.
-    Returns a list of CodeChunk objects, or None if the file doesn't exist.
-    """
-    input_dir = str(CHUNKED_OUTPUT_DIR)
-    filename = CHUNKED_OUTPUT_FILE
-    file_path = Path(input_dir) / filename
-
-    if not file_path.exists():
-        print(f"Chunk file not found at: {file_path}")
-        return None
-
-    with open(file_path, "r", encoding="utf-8") as f:
-        data = json.load(f)
-    
-    # Convert the list of dictionaries back into a list of CodeChunk objects
-    chunks = [CodeChunk(**item) for item in data]
-    print(f"Successfully loaded {len(chunks)} chunks from {file_path}")
-    return chunks
 
 if __name__ == "__main__":
     # Quick manual debug run — uses default target dir from config.

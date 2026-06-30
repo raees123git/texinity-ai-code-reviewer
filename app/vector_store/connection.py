@@ -1,7 +1,7 @@
 # d:\texinity-code-reviewr\ai-reviewer-mvp\app\vector_store\connection.py
 import chromadb
 from typing import List, Dict, Any
-from app.ingestion.chunker import CodeChunk
+from app.chunking.chunker import CodeChunk
 
 # 1. Initialize a persistent ChromaDB client
 client = chromadb.PersistentClient(path="./chroma_db")

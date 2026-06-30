@@ -5,7 +5,7 @@ import requests
 from typing import Any
 from urllib.parse import urlparse
 from fastapi import APIRouter, Request, BackgroundTasks, HTTPException
-from app.rag.pipeline import get_diff_code
+from app.rag.pipeline import rag_pipeline
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -103,10 +103,10 @@ def process_pull_request(pr_data: dict[str, Any], token: str) -> None:
         code_diff = fetch_pr_diff(diff_url, token)
         
         print("Diff captured successfully. Running local RAG processing pipeline...")
-        print(f"fetch code is as follows:\n {code_diff}")
+        print(f"fetch diff code is as follows:\n {code_diff} \n")
         
         # 3. Process changes through your local Ollama/Qdrant logic
-        review = get_diff_code(code_diff)
+        review = rag_pipeline(code_diff)
 
         summary = review.get("summary", "No review summary generated.")
         verdict = review.get("verdict", "UNKNOWN")

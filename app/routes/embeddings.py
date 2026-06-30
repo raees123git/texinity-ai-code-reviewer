@@ -1,36 +1,17 @@
-from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel
-from dataclasses import asdict
+from fastapi import APIRouter
 
-from app.config import DEFAULT_TARGET_DIR
-from app.ingestion.chunker import chunk_directory, save_chunks, load_chunks
+from app.chunking.chunk_storage import  load_chunks
 from app.embeddings.embedder import generate_embeddings
 from app.vector_store.connection import add_chunks_to_db
 
 router = APIRouter()
 
-class IngestRequest(BaseModel):
-    directory_path: str | None = None  # if not provided, falls back to config default
+# class IngestRequest(BaseModel):
+#     directory_path: str | None = None  # if not provided, falls back to config default
 
-@router.post("/chunk")
-def chunk_codebase(request : IngestRequest):
-    target_dir = request.directory_path or str(DEFAULT_TARGET_DIR)
 
-    chunks = chunk_directory(target_dir)
-    if not chunks:
-        raise HTTPException(status_code=404, detail=f"No chunks found in: {target_dir}")
-
-    saved_path = save_chunks(chunks)
-
-    return {
-        "directory_scanned": target_dir,
-        "total_chunks": len(chunks),
-        "saved_to": saved_path,
-        "preview": [asdict(c) for c in chunks[:3]],  # small sample, not the whole list
-    }
-
-@router.post("/ingest")
-def ingest_codebase(request: IngestRequest):
+@router.post("/create-embeddings")
+def ingest_codebase():
     # Ingests a codebase: chunks files, generates embeddings from code and metadata, and stores them.
 
     chunks = load_chunks()

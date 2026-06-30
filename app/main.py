@@ -1,11 +1,12 @@
 from fastapi import FastAPI
 import uvicorn
-from app.routes import root, embeddings, github
+from app.routes import root, embeddings, github, chunker
 
 
 app = FastAPI(title="AI Code Reviewer - MVP")
 
 app.include_router(root.router)
+app.include_router(chunker.router, prefix="/embeddings")
 app.include_router(embeddings.router, prefix="/embeddings")
 app.include_router(github.router, prefix="/github")
 

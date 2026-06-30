@@ -6,7 +6,7 @@ from app.rag.retriever import retrieve_similar_chunks
 
 
 
-def get_diff_code(diff_code: str) -> dict[str, Any]:
+def rag_pipeline(diff_code: str) -> dict[str, Any]:
     """Run the complete review pipeline for an incoming GitHub diff."""
     retrieved_chunks = retrieve_similar_chunks(diff_code)
     print("=============================================")
