@@ -2,7 +2,7 @@ import ast
 from pathlib import Path
 from dataclasses import dataclass
 from typing import Optional
-from app.chunking.chunk_storage import save_chunks
+# from app.chunking.chunk_storage import save_chunks
 from app.config import EXCLUDED_DIRS, MAX_CLASS_LINES, DEFAULT_TARGET_DIR
 
 
@@ -182,18 +182,18 @@ def chunk_directory(dir_path: str, max_class_lines: int = MAX_CLASS_LINES) -> li
 
 
 
-if __name__ == "__main__":
-    # Quick manual debug run — uses default target dir from config.
-    # For real usage, this will be called by pipeline.py with a dynamic path instead.
-    chunks = chunk_directory(str(DEFAULT_TARGET_DIR))
-    print(f"\nTotal chunks: {len(chunks)}")
+# if __name__ == "__main__":
+#     # Quick manual debug run — uses default target dir from config.
+#     # For real usage, this will be called by pipeline.py with a dynamic path instead.
+#     chunks = chunk_directory(str(DEFAULT_TARGET_DIR))
+#     print(f"\nTotal chunks: {len(chunks)}")
 
-    saved_path = save_chunks(chunks)
-    print(f"Chunks saved to: {saved_path}")
+#     saved_path = save_chunks(chunks)
+#     print(f"Chunks saved to: {saved_path}")
 
-    for i, c in enumerate(chunks[:5]):
-        print(f"\n{'='*60}")
-        print(f"Chunk {i+1}: [{c.chunk_type}] {c.name}")
-        print(f"File: {c.file_path} (lines {c.start_line}-{c.end_line})")
-        print(f"{'='*60}")
-        print(c.code)
+#     for i, c in enumerate(chunks[:5]):
+#         print(f"\n{'='*60}")
+#         print(f"Chunk {i+1}: [{c.chunk_type}] {c.name}")
+#         print(f"File: {c.file_path} (lines {c.start_line}-{c.end_line})")
+#         print(f"{'='*60}")
+#         print(c.code)

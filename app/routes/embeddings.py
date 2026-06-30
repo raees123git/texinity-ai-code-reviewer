@@ -6,10 +6,6 @@ from app.vector_store.connection import add_chunks_to_db
 
 router = APIRouter()
 
-# class IngestRequest(BaseModel):
-#     directory_path: str | None = None  # if not provided, falls back to config default
-
-
 @router.post("/create-embeddings")
 def ingest_codebase():
     # Ingests a codebase: chunks files, generates embeddings from code and metadata, and stores them.

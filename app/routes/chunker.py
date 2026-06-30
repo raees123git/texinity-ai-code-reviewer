@@ -1,4 +1,5 @@
-from pydantic import BaseModel, HTTPException
+from pydantic import BaseModel
+from fastapi import HTTPException
 from app.chunking.chunker import chunk_directory
 from app.chunking.chunk_storage import save_chunks
 from dataclasses import asdict
@@ -7,10 +8,6 @@ from fastapi import APIRouter
 
 
 router = APIRouter()
-
-
-# class IngestRequest(BaseModel):
-#     directory_path: str | None = None  # if not provided, falls back to config default
 
 
 @router.post("/chunk")

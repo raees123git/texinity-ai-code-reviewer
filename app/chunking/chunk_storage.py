@@ -1,14 +1,13 @@
 import json
 from pathlib import Path
 from dataclasses import asdict
-from app.chunking.chunker import CodeChunk
 from app.config import CHUNKED_OUTPUT_DIR, CHUNKED_OUTPUT_FILE
+from app.chunking.chunker import CodeChunk
 
 
-def save_chunks(chunks: list[CodeChunk]) -> str:
+def save_chunks(chunks) -> str:
     output_dir = CHUNKED_OUTPUT_DIR
     filename = CHUNKED_OUTPUT_FILE
-
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
@@ -22,7 +21,7 @@ def save_chunks(chunks: list[CodeChunk]) -> str:
 
 
 
-def load_chunks() -> list[CodeChunk] | None:
+def load_chunks():
     input_dir = CHUNKED_OUTPUT_DIR
     filename = CHUNKED_OUTPUT_FILE
     file_path = Path(input_dir) / filename
