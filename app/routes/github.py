@@ -50,5 +50,5 @@ async def github_webhook_endpoint(
         return {"status": "Successfully triggered App code fetch task"}
         
     print("ℹ️ Ignored: Payload is a non-actionable lifecycle event (e.g., closed, edited, labeled).")
-    # return {"status": "Event acknowledged but target parameters skipped"}
+    return {"status": "Event acknowledged but target parameters skipped"}
 
